@@ -55,7 +55,13 @@ sources:
     relationship: "background"
     note: "Proved Artin's conjecture for quintics over Q_p for all p >= 11, leaving p in {2, 3, 5, 7} open."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/98.lean"
+    relationship: "adapts"
+    note: >-
+      Reuses the verbatim Lean 4 definitions Green98.HasNontrivialZero and
+      Green98.nu and proves the exact negation of the open target Green98.green_98
+      from FormalConjectures/GreensOpenProblems/98.lean.
 
 status:
   scope: >-
