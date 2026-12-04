@@ -1,5 +1,9 @@
 # An Explicit 27-Variable Quintic Counterexample to Artin's Conjecture over $`\mathbb{Q}_2`$ and Disproof of Ben Green's Open Problem #98
 
+[![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--04--000070-brightgreen)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000070&version=1)
+[![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
+
 ## Abstract & Main Results
 
 We construct an explicit homogeneous polynomial $`F \in \mathbb{Z}[x_0, \dots, x_{26}]`$ of **odd degree $`d = 5`$** in **$`n = 27 > 5^2 = 25`$ variables** that is **anisotropic over the $`2`$-adic field $`\mathbb{Q}_2`$**—that is, $`F(x) = 0`$ has only the trivial solution $`x = 0`$ in $`\mathbb{Q}_2^{27}`$ (and consequently only the trivial solution in $`\mathbb{Z}^{27}`$ and $`\mathbb{Q}^{27}`$).
@@ -352,6 +356,7 @@ flowchart LR
 
 ### Verification Guarantees
 
+- **Independent dual-kernel verification**: Permanently indexed and verified by both the Lean 4 kernel and the independent Rust kernel NanoDa at [Palomar Registry (`PALOMAR-2026-12-04-000070`)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000070&version=1).
 - **Zero `sorry` / `admit`**: Every theorem is completely proved.
 - **Zero `native_decide`**: All finite checks (including all 95 canonical $`G`$-orbits of `formH` and all evaluations of `formQ`) are verified purely by Lean 4's trusted kernel (`decide`), with default heartbeats and recursion depth (no `maxHeartbeats` or `maxRecDepth` overrides).
 - **Zero warnings**: Passes `lake --wfail build` cleanly with `autoImplicit = false` and `relaxedAutoImplicit = false`.
