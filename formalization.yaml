@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Artin Quintic Counterexample (d = 5 over Q_2) and Disproof of Ben Green's Open Problem #98"
+  description: >-
+    An explicit homogeneous degree-5 polynomial F(X, Y, Z) = H(X) + 4H(Y) + 16Q(Z)
+    in 27 = 11 + 11 + 5 > 5^2 variables over Z that is anisotropic over the 2-adic
+    field Q_2 (and hence over Z and Q). This gives an explicit odd-degree (d = 5)
+    counterexample to Emil Artin's conjecture over Q_2, unconditionally disproves
+    Ben Green's Open Problem #98 (nu(d) = d^2 for all odd d >= 3), and establishes
+    nu(5) >= 27 conditional on Birch's theorem for degree 5. All finite orbit checks
+    for the C_3 wreath C_3 symmetric mod-4 quintic form H are verified purely by the
+    Lean 4 kernel (decide, with zero native_decide).
+  authors:
+    - "hhmm-umr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "hhmm-umr"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D72", "11E76", "11S05"]
+
+sources:
+  - title: "An explicit 27-variable quintic counterexample to Artin's conjecture over Q_2 and disproof of Ben Green's Open Problem #98"
+    type: "original-proof"
+    relationship: "other"
+    note: "Original explicit construction and Lean 4 formal proof first presented in this repository."
+  - title: "100 Open Problems (Problem 98)"
+    authors:
+      - "Ben Green"
+    type: "preprint"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.98"
+    relationship: "background"
+    note: "Source of Problem #98 asking for bounds on nu(d) and whether nu(d) = d^2 for all odd d >= 3."
+  - title: "FormalConjectures/GreensOpenProblems/98.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/98.lean"
+    relationship: "background"
+    note: "Source of the verbatim Lean 4 definitions Green98.HasNontrivialZero, Green98.nu, and the open target green_98 disproved here."
+  - title: "Un contre-exemple à une conjecture d'Artin"
+    authors:
+      - "Guy Terjanian"
+    type: "article"
+    location: "C. R. Acad. Sci. Paris Sér. A-B 262 (1966), A612"
+    relationship: "background"
+    note: "First counterexample to Artin's conjecture (even degree d = 4 in 18 variables over Q_2)."
+  - title: "p-adic zeros of quintic forms"
+    authors:
+      - "Jan H. Dumke"
+    id: "arXiv:1308.0999"
+    type: "article"
+    location: "Math. Comp. 86 (2017), 2469-2478"
+    relationship: "background"
+    note: "Proved Artin's conjecture for quintics over Q_p for all p >= 11, leaving p in {2, 3, 5, 7} open."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Completely proves four headline theorems without sorry, admit, native_decide,
+    or non-standard axioms: (1) ¬ Green98.HasNontrivialZero 5 27; (2) the
+    unconditional disproof ¬ (∀ d, Odd d → 3 ≤ d → Green98.nu d = d ^ 2);
+    (3) 27 ≤ Green98.nu 5 conditional on Birch's theorem for degree 5 (stated as
+    an explicit hypothesis); and (4) existence of a homogeneous integer degree-5
+    form in 27 variables with no nontrivial zero in Q_2^27. Birch's theorem itself
+    is not formalized here and is only needed as an explicit hypothesis in (3),
+    not in (1), (2), or (4).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "AI-assisted workflow"
+      tool_setup: "Developed with the assistance of Gemini 4 Neon for mathematical construction and Lean 4 formalization, together with C++ search and exhaustive verification of the 11-variable mod-4 quintic form."
+      cost:
+        spend_usd: "not tracked"
+  spend_usd: "not tracked"
+  notes: >-
+    Completed by hhmm-umr with the assistance of Gemini 4 Neon, covering the
+    construction of the 69-orbit C_3 wreath C_3 symmetric mod-4 quintic form H,
+    the three-tier 2-adic descent F = H(X) + 4H(Y) + 16Q(Z), and the complete
+    Lean 4 / Mathlib formalization.
+
+fidelity:
+  divergences: >-
+    None known. Green98.HasNontrivialZero, Green98.nu, and the negated target in
+    Green98.disproof_green_98 match FormalConjectures/GreensOpenProblems/98.lean
+    verbatim. Green98.artin_odd_degree_5_Q2_counterexample uses Mathlib's standard
+    MvPolynomial.IsHomogeneous and Padic 2 (ℚ_[2]) directly.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "hhmm-umr"
+  notes: >-
+    Completed and reviewed with the assistance of Gemini 4 Neon. Verified verbatim
+    alignment of definitions and theorem statements against
+    FormalConjectures/GreensOpenProblems/98.lean and Mathlib's Padic 2 /
+    MvPolynomial APIs; verified clean compilation under lake --wfail build (zero
+    warnings, zero sorry, zero native_decide, axioms strictly within
+    [propext, Classical.choice, Quot.sound]); and independently verified via C++
+    that H has zero primitive zeros over all 4^11 vectors in (Z/4Z)^11.
+
+alignment:
+  namespace: "Green98"
+  statements:
+    - source: "Ben Green's Open Problem #98 (FormalConjectures/GreensOpenProblems/98.lean: green_98)"
+      lean: "Green98.disproof_green_98"
+      module: "Solution"
+      status: "proved"
+      note: "Exact negation of Green98.green_98, proved unconditionally without Birch's theorem."
+    - source: "Existence of an anisotropic integral quintic in 27 variables"
+      lean: "Green98.not_hasNontrivialZero_5_27"
+      module: "Solution"
+      status: "proved"
+      note: "Proves ¬ Green98.HasNontrivialZero 5 27 via ArtinQuintic.formF."
+    - source: "Lower bound nu(5) >= 27"
+      lean: "Green98.nu_five_ge_27"
+      module: "Solution"
+      status: "proved"
+      note: "Proves 27 <= Green98.nu 5 given Birch's theorem for degree 5 as an explicit hypothesis."
+    - source: "Emil Artin's conjecture (1936) for odd degree d = 5 over Q_2"
+      lean: "Green98.artin_odd_degree_5_Q2_counterexample"
+      module: "Solution"
+      status: "proved"
+      note: "Explicit homogeneous degree-5 form over Z in 27 > 5^2 variables with no nontrivial zero in Q_2^27."
+
+acknowledgements: "Lean 4 and Mathlib contributors."

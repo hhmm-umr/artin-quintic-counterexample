@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green98.not_hasNontrivialZero_5_27",
+    "Green98.disproof_green_98",
+    "Green98.nu_five_ge_27",
+    "Green98.artin_odd_degree_5_Q2_counterexample"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
